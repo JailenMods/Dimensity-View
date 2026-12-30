@@ -41,6 +41,15 @@
 
 ## Quick Start
 
+```Powershell
+$ff = where.exe ffmpeg | Select-Object -First 1
+# Si abres el exe compilado directo:
+Copy-Item -Path $ff -Destination "where your .exe is""
+```
+
+Please note that `dimensity-view.exe` and `ffmpeg.exe must` be in the same folder
+
+
 ### 1. Open Ports in the Windows Firewall (one-time setup)
 Run PowerShell as **Administrator** in the project’s root folder:
 ```powershell
