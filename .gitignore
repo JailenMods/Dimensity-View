@@ -1,0 +1,16 @@
+# Rust / Tauri
+/server/src-tauri/target/
+/server/node_modules/
+/server/src-tauri/gen/schemas/
+*.log
+
+# Android / Gradle
+/android/.gradle/
+/android/.idea/
+/android/local.properties
+/android/**/build/
+*.iml
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db

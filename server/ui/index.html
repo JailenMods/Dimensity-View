@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dimensity View</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>Dimensity View</h1>
+          <span class="subtitle" id="hostInfo">Iniciando servidor LAN...</span>
+        </div>
+      </div>
+      <div class="status-group">
+        <span class="badge" id="ffmpegBadge">FFmpeg...</span>
+        <span class="badge badge-idle" id="connBadge">Esperando conexión</span>
+        <button class="btn-icon" id="btnRefresh" title="Re-escanear hardware y FFmpeg">↻</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Left: Pairing & QR -->
+      <section class="card pair-card">
+        <h2>Emparejamiento rápido</h2>
+        <div class="qr-box" id="qrBox">
+          <div class="qr-placeholder">Generando QR...</div>
+        </div>
+        <p class="hint">Escanea desde <strong>Dimensity View</strong> en tu Android o conecta por IP local.</p>
+
+        <div class="info-row">
+          <span>IP Local</span>
+          <code id="ipText">-</code>
+        </div>
+        <div class="info-row">
+          <span>Puerto TCP</span>
+          <code id="portText">48621</code>
+        </div>
+        <div class="pin-block">
+          <div class="pin-header">
+            <span>PIN de acceso</span>
+            <label class="switch">
+              <input type="checkbox" id="chkPin" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="pin-value-row">
+            <span class="pin-digits" id="pinText">------</span>
+            <button class="btn-secondary" id="btnRegenPin">Nuevo PIN</button>
+          </div>
+        </div>
+
+        <div class="client-box" id="clientBox" style="display:none;">
+          <div class="client-meta">
+            <strong id="clientName">Samsung S25</strong>
+            <span id="clientSub">192.168.1.x</span>
+          </div>
+          <button class="btn-danger" id="btnDisconnect">Desconectar</button>
+        </div>
+      </section>
+
+      <!-- Right: Stats, Config & Logs -->
+      <div class="right-col">
+        <section class="card stats-row">
+          <div class="stat">
+            <span class="stat-label">FPS Reales</span>
+            <strong class="stat-val cyan" id="statFps">0.0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Bitrate</span>
+            <strong class="stat-val violet" id="statBitrate">0 Mbps</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Motor</span>
+            <strong class="stat-val" id="statEncoder">Inactivo</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Resolución</span>
+            <strong class="stat-val" id="statRes">-</strong>
+          </div>
+        </section>
+
+        <section class="card config-card">
+          <div class="card-head">
+            <h2>Calidad por defecto</h2>
+            <button class="btn-primary" id="btnSaveCfg">Aplicar</button>
+          </div>
+          <div class="form-grid">
+            <label>
+              Monitor
+              <select id="selMonitor"></select>
+            </label>
+            <label>
+              Resolución
+              <select id="selRes">
+                <option value="0x0">Nativa del monitor (Zero-Copy)</option>
+                <option value="1920x1080">1920 × 1080 (Full HD)</option>
+                <option value="1600x900">1600 × 900 (HD+)</option>
+                <option value="1280x720">1280 × 720 (HD)</option>
+              </select>
+            </label>
+            <label>
+              FPS objetivo
+              <select id="selFps">
+                <option value="30">30 FPS</option>
+                <option value="60">60 FPS</option>
+                <option value="90">90 FPS</option>
+                <option value="100">100 FPS</option>
+                <option value="120">120 FPS</option>
+              </select>
+            </label>
+            <label>
+              Bitrate (<span id="lblBitrate">18</span> Mbps)
+              <input type="range" id="rngBitrate" min="4" max="60" step="2" value="18" />
+            </label>
+            <label>
+              Códec
+              <select id="selCodec">
+                <option value="hevc">HEVC / H.265 (Recomendado)</option>
+                <option value="h264">H.264 / AVC (Universal)</option>
+              </select>
+            </label>
+            <label>
+              Codificador GPU
+              <select id="selEncoder">
+                <option value="auto">Automático</option>
+                <option value="nvenc">NVIDIA NVENC</option>
+                <option value="amf">AMD AMF</option>
+                <option value="qsv">Intel QuickSync</option>
+                <option value="x264">CPU (libx264)</option>
+              </select>
+            </label>
+          </div>
+          <label class="checkbox-line">
+            <input type="checkbox" id="chkCursor" checked />
+            Mostrar cursor de Windows en el video
+          </label>
+        </section>
+
+        <section class="card log-card">
+          <h2>Registro en vivo</h2>
+          <pre id="logBox"></pre>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
