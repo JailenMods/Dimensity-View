@@ -73,6 +73,3 @@ npm run tauri dev
 
 ---
 
-## License
-
-Translated with DeepL.com (free version)
