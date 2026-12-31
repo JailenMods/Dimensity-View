@@ -2,9 +2,13 @@
 
 **Ultra-low latency** wireless remote desktop for local networks (**Windows → Android**), built with **Rust + Tauri v2** on PC and **Kotlin + Jetpack Compose + MediaCodec** on Android.
 
+---
+
 <a href="https://ko-fi.com/J7H12DIWX6" target="_blank"><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy me a coffee on Ko-fi" /></a>
 
 ☕ [**Buy me a coffee**](https://ko-fi.com/jailenm)
+
+---
 
 ## Key Features
 
